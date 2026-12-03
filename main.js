@@ -285,7 +285,7 @@
 
   onScroll();
 
-  /* ---------- Contact pop-up + form (Formspree) ---------- */
+  /* ---------- Contact pop-up + form (own /api/contact endpoint on Vercel) ---------- */
   const modal = document.getElementById('contactModal');
   const openBtn = document.getElementById('contactOpen');
   const closeBtn = document.getElementById('contactClose');
@@ -325,8 +325,8 @@
       try {
         const res = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
         });
         if (!res.ok) throw new Error('Request failed');
         form.reset();
