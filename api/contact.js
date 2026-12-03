@@ -22,7 +22,7 @@ export default async function handler(req, res) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      from: 'Website <onboarding@resend.dev>',   // swap for your verified domain
+      from: process.env.FROM_EMAIL || 'Whitewater Website <onboarding@resend.dev>',
       to: process.env.NOTIFY_EMAIL,
       reply_to: email,
       subject: `New enquiry from ${name}`,
